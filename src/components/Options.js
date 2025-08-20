@@ -1,4 +1,7 @@
-function Options({ question, dispatch, answer }) {
+import { useQuiz } from "../context/QuizContext";
+
+function Options() {
+	const { question, answer, onNewAnswer } = useQuiz();
 	const hasAnswered = answer !== null;
 	return (
 		<div className="options">
@@ -14,12 +17,7 @@ function Options({ question, dispatch, answer }) {
 						}`}
 					disabled={answer !== null}
 					key={option}
-					onClick={() =>
-						dispatch({
-							type: "newAnswer",
-							payload: index,
-						})
-					}
+					onClick={() => onNewAnswer(index)}
 				>
 					{option}
 				</button>

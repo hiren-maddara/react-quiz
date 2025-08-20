@@ -1,16 +1,24 @@
-function NextButton({dispatch, answer, index, numQuestions}) {
+import { useQuiz } from "../context/QuizContext";
 
-    if (answer === null) return (
-        <button className="btn btn-ui">Select to continue</button>
-    )
+function NextButton() {
+	const { answer, index, questions, onNextQuestion, onFinish } = useQuiz();
+	const numQuestions = questions.length;
 
-    if(index < numQuestions - 1) return (
-        <button className="btn btn-ui" onClick={()=> dispatch({type: "nextQuestion"})}>Next</button>
-    ) 
-    else return (
-        <button className="btn btn-ui" onClick={()=> dispatch({type: "finish"})}>Finish</button>
-    )
+	if (answer === null)
+		return <button className="btn btn-ui">Select to continue</button>;
 
+	if (index < numQuestions - 1)
+		return (
+			<button className="btn btn-ui" onClick={onNextQuestion}>
+				Next
+			</button>
+		);
+	else
+		return (
+			<button className="btn btn-ui" onClick={onFinish}>
+				Finish
+			</button>
+		);
 }
 
-export default NextButton
+export default NextButton;
