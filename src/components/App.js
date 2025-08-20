@@ -15,15 +15,12 @@ import { useQuiz } from "../context/QuizContext";
 export default function App() {
 	const { status, setFetchData, setFetchError } = useQuiz();
 
-	useEffect(
-		function () {
-			fetch("./questions.json")
-				.then((res) => res.json())
-				.then((data) => setFetchData(data.questions))
-				.catch((e) => setFetchError());
-		},
-		[setFetchData, setFetchError]
-	);
+	useEffect(function () {
+		fetch("./questions.json")
+			.then((res) => res.json())
+			.then((data) => setFetchData(data.questions))
+			.catch((e) => setFetchError());
+	}, []);
 
 	return (
 		<div className="app">

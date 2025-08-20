@@ -1,7 +1,9 @@
 import { useQuiz } from "../context/QuizContext";
 
 function Options() {
-	const { question, answer, onNewAnswer } = useQuiz();
+	const { questions, index, answer, onNewAnswer } = useQuiz();
+	const question = questions[index];
+
 	const hasAnswered = answer !== null;
 	return (
 		<div className="options">
